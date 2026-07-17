@@ -1,0 +1,81 @@
+<h1 class="text-center text-info mt-3"
+>Welcome to Contact Us</h1>
+
+<div class="container col-4">
+  <div class="row justify-content-center align-items-center">
+    <form (ngSubmit)="saveData()">
+      <div class="form-group">
+        <label for="fullname">Fullname:</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-person-circle"></i>
+          </span>
+            <input  name="fullname" required type="text" class="form-control"  
+            placeholder="Enter your fullname" [(ngModel)]="contact.fullname">
+        </div>
+      </div>
+        <div class="form-group mt-3 ">
+            <label for="email">Email:</label>
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="bi bi-envelope-at-fill"></i>
+              </span>
+              <input type="email" class="form-control" placeholder="abc168@gmail.com" name="email" required [(ngModel)]="contact.email">
+            </div>
+        </div>
+        <div class="form-group mt-3 ">
+            <label for="phone">Phone:</label>
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="bi bi-telephone-fill"></i>
+              </span>
+              <input type="number" class="form-control" placeholder="0975239707" name="phone" [(ngModel)]="contact.phone ">
+            </div>
+        </div>
+        <div class="form-group mt-3">
+            <label for="message">Message:</label>
+            <div class="input-group">
+              <span class="input-group-text">
+                <i class="bi bi-pencil-square"></i>
+              </span>
+              <textarea class="form-control" placeholder="Write a message" name="message" [(ngModel)]="contact.message"></textarea>
+            </div>
+        </div>
+      <div class="form-group mt-3">
+        <!-- <button type="submit" class="btn btn-primary">Send To </button> -->
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i>
+            {{ editIndex === -1 ? 'Send To' : 'Update Contact' }}
+          </button>
+      </div>
+    </form>   
+  </div>  
+</div>
+<!-- Result -->
+<!-- Result -->
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-4 mb-3" *ngFor="let item of listContacts;let i = index">
+      <div class="card border-success shadow-sm">
+        <div class="card-body">
+          <h4 class="text-success">
+            {{ item.fullname }}
+          </h4>
+          <p><i class="bi bi-envelope-at-fill h5 me-3 text-primary "></i> {{ item.email }}</p>
+          <p><i class="bi bi-telephone-fill h5 me-3 text-danger"></i> {{ item.phone }}</p>
+          <p><i class="bi bi-chat-dots-fill h5 me-3 text-success"></i> {{ item.message }}</p>
+        </div>
+        <div class="card-footer bg-white d-flex justify-content-between">
+          <button class="btn btn-outline-success" (click)="editData(i)">
+            <i class="bi bi-pencil"></i>
+            Edit
+          </button>
+          <button class="btn btn-outline-danger" (click)="deleteData(i)">
+            <i class="bi bi-trash"></i>
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

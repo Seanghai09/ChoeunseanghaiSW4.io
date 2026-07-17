@@ -1,0 +1,16 @@
+<h1>Student Information System</h1>
+<nav>
+    <a   routerLink="/" class="nav-link"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a  routerLink="/about" class="nav-link"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">About US</a>
+    <a  routerLink="/contact" class="nav-link"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">Contact US</a>
+    <a  routerLink="/product" class="nav-link"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">Product</a>
+</nav>
+<router-outlet />
